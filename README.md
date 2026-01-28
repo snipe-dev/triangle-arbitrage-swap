@@ -75,41 +75,6 @@ Direct Swap Routing removes these limitations and enables:
 
 ---
 
-### Execution Flow
-
-User
-|
-| call arbTriangle()
-|
-v
-Uniswap V3 Pool (wrapper)
-|
-| flash swap
-|
-v
-fallback()
-|
-|-- _wrapCallback()
-|     |
-|     |-- swap #1 (V2 or V3)
-|     |     tokenIn → tokenMid
-|     |
-|     |-- swap #2 (V2 or V3)
-|     |     tokenMid → tokenOut
-|     |
-|     '-- repay flash loan
-|
-v
-Post execution
-|
-|-- profit calculation
-|-- convert to WETH
-|-- unwrap WETH → ETH
-|-- builder bribe (optional)
-'-- receiver payout
-
----
-
 ## Swap Routing
 
 The arbitrage path is defined externally and passed to the contract as a structured route.
